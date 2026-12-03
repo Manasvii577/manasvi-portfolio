@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manasvi Bhatnagar — Data & Product Analyst Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Chart.js for crisp interactive case-study metrics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              950: '#070b14',
+              900: '#0d1321',
+              850: '#131c31',
+              800: '#1a253c',
+            },
+            emerald: {
+              450: '#10b981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle executive grid background */
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-3 text-sm font-medium text-emerald-300 shadow-2xl backdrop-blur-md transition-all duration-300">
+    <svg class="h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Brand / Name -->
+      <a href="#overview" class="flex items-center gap-2.5 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 font-mono text-sm font-bold text-emerald-400 group-hover:bg-emerald-500/25 transition">
+          MB
+        </div>
+        <div class="leading-tight">
+          <span class="block text-sm font-bold tracking-tight text-white">Manasvi Bhatnagar</span>
+          <span class="block font-mono text-[11px] text-slate-400">Data &amp; Product Analytics</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#overview" class="hover:text-emerald-400 transition">Overview</a>
+        <a href="#projects" class="hover:text-emerald-400 transition">Flagship Projects</a>
+        <a href="#internships" class="hover:text-emerald-400 transition">Internships &amp; Proof</a>
+        <a href="#skills" class="hover:text-emerald-400 transition">Skills &amp; Stack</a>
+        <a href="#credentials" class="hover:text-emerald-400 transition">Hackathons &amp; Education</a>
+        <a href="#contact" class="hover:text-emerald-400 transition">Contact</a>
+      </nav>
+
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="copyText('bhatnagarmanasvi@gmail.com', 'Email copied: bhatnagarmanasvi@gmail.com')" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300 transition cursor-pointer">
+          <svg class="h-3.5 w-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Copy Email</span>
+        </button>
+        <a href="https://github.com/Manasvii577" target="_blank" rel="noopener" aria-label="GitHub Profile" class="inline-flex items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900 p-2 text-slate-300 hover:border-slate-500 hover:text-white transition">
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/manasvi-bhatnagar-9822263a8" target="_blank" rel="noopener" aria-label="LinkedIn Profile" class="inline-flex items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900 p-2 text-slate-300 hover:border-sky-500/50 hover:text-sky-400 transition">
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="overview" class="relative overflow-hidden border-b border-slate-800/80 bg-grid-pattern">
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-emerald-500/5 via-transparent to-slate-950"></div>
+    <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <div class="max-w-3xl">
+        <!-- Availability Pill -->
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Open to Data Analyst, Product Analyst &amp; BI Roles • BCA 2027</span>
+        </div>
+
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Manasvi Bhatnagar
+        </h1>
+        <p class="mt-2 font-mono text-sm font-medium text-emerald-400 sm:text-base">
+          Data Analyst &bull; Business Analyst &bull; Product &amp; BI Analyst
+        </p>
+
+        <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+          BCA student (Expected 2027) turning raw operational, customer, and product datasets (<span class="font-mono text-slate-100">50K–96K+</span> records) into leakage-free predictive models, multi-table SQL diagnostics, A/B experiment validations, and interactive Power BI dashboards.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#projects" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition">
+            <span>Explore Projects</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="https://github.com/Manasvii577" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-slate-500 hover:bg-slate-800 transition">
+            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GitHub Profile</span>
+          </a>
+          <a href="https://linkedin.com/in/manasvi-bhatnagar-9822263a8" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-sky-500/60 hover:text-sky-300 transition">
+            <span>LinkedIn</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Key Portfolio KPIs Strip -->
+      <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Verified Repositories</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-mono text-2xl font-bold text-white sm:text-3xl">6+</span>
+            <span class="text-xs font-medium text-emerald-400">Public Code &amp; SQL</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">End-to-end pipelines, notebooks &amp; BI files</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">SQL Orders Queried</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-mono text-2xl font-bold text-white sm:text-3xl">96,476+</span>
+            <span class="text-xs font-medium text-emerald-400">CTEs &amp; Window Funcs</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">Multi-table Olist SLA &amp; transit diagnostics</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Leakage-Free ML Model</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-mono text-2xl font-bold text-white sm:text-3xl">0.8445</span>
+            <span class="text-xs font-medium text-emerald-400">ROC-AUC Score</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">79.68% recall + SHAP driver attribution</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Validated A/B Lift</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-mono text-2xl font-bold text-white sm:text-3xl">+10.05 pp</span>
+            <span class="text-xs font-medium text-emerald-400">p &lt; 0.001</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">One-Click KYC experiment (50K users)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE FLAGSHIP CASE STUDIES -->
+  <section id="projects" class="border-b border-slate-800/80 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Portfolio Case Studies</span>
+          <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">Flagship Analytics Projects</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-400">
+            Filter by analytical domain or inspect any project for full methodology, debugging fixes, interactive metric visuals, and GitHub source code.
+          </p>
+        </div>
+
+        <!-- Domain Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button data-filter="all" class="filter-btn active rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition cursor-pointer">
+            All (3)
+          </button>
+          <button data-filter="ml" class="filter-btn rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-600 transition cursor-pointer">
+            ML &amp; Retention
+          </button>
+          <button data-filter="sql" class="filter-btn rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-600 transition cursor-pointer">
+            SQL &amp; Supply Chain
+          </button>
+          <button data-filter="product" class="filter-btn rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-600 transition cursor-pointer">
+            Product &amp; A/B Testing
+          </button>
+        </div>
+      </div>
+
+      <!-- Flagship Project Cards Grid -->
+      <div class="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-3" id="projects-grid">
+
+        <!-- PROJECT 1: RetainIQ -->
+        <article data-category="ml" class="project-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/90 p-6 transition hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-950/20">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 font-mono text-[11px] font-medium text-emerald-300">
+                ML &amp; Retention
+              </span>
+              <a href="https://github.com/Manasvii577/retainiq-customer-churn" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-mono text-xs text-slate-400 hover:text-white transition">
+                <span>GitHub Repo</span>
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <h3 class="mt-4 text-lg font-bold leading-snug text-white">
+              RetainIQ — Customer Churn Prediction, SHAP Explainability &amp; ROI Engine
+            </h3>
+
+            <!-- Key Metric Pills -->
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
+                <span class="block font-mono text-[10px] uppercase text-slate-400">ROC-AUC / Recall</span>
+                <span class="font-mono text-sm font-bold text-emerald-400">0.8445 / 79.68%</span>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
+                <span class="block font-mono text-[10px] uppercase text-slate-400">6-Mo Net ROI</span>
+                <span class="font-mono text-sm font-bold text-white">$138.9K–$406.7K</span>
+              </div>
+            </div>
+
+            <!-- Live Mini Chart Preview -->
+            <div class="mt-4 rounded-xl border border-slate-800/90 bg-slate-950/60 p-3">
+              <div class="mb-1.5 flex items-center justify-between">
+                <span class="font-mono text-[11px] font-medium text-slate-400">6-Month ROI Sensitivity ($K)</span>
+                <span class="font-mono text-[10px] text-emerald-400">3,369 Accounts</span>
+              </div>
+              <div class="h-32 w-full">
+                <canvas id="chart-retainiq-mini"></canvas>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs leading-relaxed text-slate-300">
+              Audited <strong class="text-white">7,043</strong> telecom customers, stripped post-outcome target leakage, attributed local churn drivers via <code class="font-mono text-emerald-300">shap.TreeExplainer</code>, and built a 6-chart Power BI dashboard (<code class="font-mono text-slate-200">retainiq_dashboard.pbix</code>).
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800/80">
+            <!-- Tech Stack -->
+            <div class="mb-4 flex flex-wrap gap-1.5">
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">Python</span>
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">Scikit-Learn</span>
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">SHAP</span>
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">Power BI</span>
+            </div>
+
+            <button onclick="openCaseStudy('retainiq')" class="w-full rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition cursor-pointer">
+              Inspect Case Study &amp; Metrics &rarr;
+            </button>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: Supply Chain SLA -->
+        <article data-category="sql" class="project-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/90 p-6 transition hover:border-sky-500/40 hover:shadow-xl hover:shadow-sky-950/20">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-lg bg-sky-500/10 border border-sky-500/25 px-2.5 py-1 font-mono text-[11px] font-medium text-sky-300">
+                SQL &amp; Supply Chain
+              </span>
+              <a href="https://github.com/Manasvii577/supply-chain-sla-analyzer" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-mono text-xs text-slate-400 hover:text-white transition">
+                <span>GitHub Repo</span>
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <h3 class="mt-4 text-lg font-bold leading-snug text-white">
+              Supply Chain SLA &amp; Delivery Bottleneck Analyzer
+            </h3>
+
+            <!-- Key Metric Pills -->
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
+                <span class="block font-mono text-[10px] uppercase text-slate-400">Late Rate / Impact</span>
+                <span class="font-mono text-sm font-bold text-amber-400">8.11% / -1.72&#9733;</span>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
+                <span class="block font-mono text-[10px] uppercase text-slate-400">Carrier Transit</span>
+                <span class="font-mono text-sm font-bold text-white">72.81% Delays</span>
+              </div>
+            </div>
+
+            <!-- Live Mini Chart Preview -->
+            <div class="mt-4 rounded-xl border border-slate-800/90 bg-slate-950/60 p-3">
+              <div class="mb-1.5 flex items-center justify-between">
+                <span class="font-mono text-[11px] font-medium text-slate-400">Review Score: On-Time vs Late</span>
+                <span class="font-mono text-[10px] text-sky-400">96,476 Orders</span>
+              </div>
+              <div class="h-32 w-full">
+                <canvas id="chart-sla-mini"></canvas>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs leading-relaxed text-slate-300">
+              Queried <strong class="text-white">96,476</strong> delivered Olist orders via multi-table SQL (<code class="font-mono text-sky-300">CTEs</code>, <code class="font-mono text-sky-300">DENSE_RANK()</code>, <code class="font-mono text-sky-300">julianday()</code>), proving median carrier transit jumped <strong class="text-white">3.4x</strong> (6.93 to 23.92 days) on late orders.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800/80">
+            <!-- Tech Stack -->
+            <div class="mb-4 flex flex-wrap gap-1.5">
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">SQL (SQLite)</span>
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">Window Functions</span>
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">Python</span>
+            </div>
+
+            <button onclick="openCaseStudy('sla')" class="w-full rounded-xl border border-sky-500/40 bg-sky-500/10 px-4 py-2.5 text-xs font-semibold text-sky-300 hover:bg-sky-500 hover:text-slate-950 transition cursor-pointer">
+              Inspect Case Study &amp; Metrics &rarr;
+            </button>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: FinTech Funnel -->
+        <article data-category="product" class="project-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/90 p-6 transition hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-950/20">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-lg bg-violet-500/10 border border-violet-500/25 px-2.5 py-1 font-mono text-[11px] font-medium text-violet-300">
+                Product &amp; A/B Testing
+              </span>
+              <a href="https://github.com/Manasvii577/fintech-product-analytics" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-mono text-xs text-slate-400 hover:text-white transition">
+                <span>GitHub Repo</span>
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <h3 class="mt-4 text-lg font-bold leading-snug text-white">
+              FinTech Onboarding Funnel, A/B Testing &amp; Cohort Retention Analytics
+            </h3>
+
+            <!-- Key Metric Pills -->
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
+                <span class="block font-mono text-[10px] uppercase text-slate-400">Overall / KYC Step</span>
+                <span class="font-mono text-sm font-bold text-violet-400">26.33% / 58.75%</span>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
+                <span class="block font-mono text-[10px] uppercase text-slate-400">A/B Test Lift</span>
+                <span class="font-mono text-sm font-bold text-emerald-400">+10.05 pp (Z=20.15)</span>
+              </div>
+            </div>
+
+            <!-- Live Mini Chart Preview -->
+            <div class="mt-4 rounded-xl border border-slate-800/90 bg-slate-950/60 p-3">
+              <div class="mb-1.5 flex items-center justify-between">
+                <span class="font-mono text-[11px] font-medium text-slate-400">One-Click KYC A/B Conversion</span>
+                <span class="font-mono text-[10px] text-violet-400">50,000 Users</span>
+              </div>
+              <div class="h-32 w-full">
+                <canvas id="chart-fintech-mini"></canvas>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs leading-relaxed text-slate-300">
+              Evaluated a <strong class="text-white">50,000-user</strong> digital onboarding funnel, isolated KYC drop-off across channels/devices, validated One-Click KYC via Z-test (<code class="font-mono text-violet-300">p &lt; 0.001</code>), and built M0–M5 retention cohorts.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800/80">
+            <!-- Tech Stack -->
+            <div class="mb-4 flex flex-wrap gap-1.5">
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">Python</span>
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">SciPy (Z-Test)</span>
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">Product Analytics</span>
+            </div>
+
+            <button onclick="openCaseStudy('fintech')" class="w-full rounded-xl border border-violet-500/40 bg-violet-500/10 px-4 py-2.5 text-xs font-semibold text-violet-300 hover:bg-violet-500 hover:text-slate-950 transition cursor-pointer">
+              Inspect Case Study &amp; Metrics &rarr;
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EXPERIENCE & VERIFIED INTERNSHIP DELIVERABLES -->
+  <section id="internships" class="border-b border-slate-800/80 bg-slate-900/30 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Industry Experience &amp; Proof</span>
+      <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">Internships &amp; Verified GitHub Deliverables</h2>
+      <p class="mt-2 max-w-2xl text-sm text-slate-400">
+        Hands-on data preparation, KPI validation, and business analysis across active and completed analytics internships.
+      </p>
+
+      <div class="mt-10 space-y-8">
+        <!-- Role 1: SAMM Metaverse -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 sm:p-7">
+          <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="text-lg font-bold text-white">Data Analytics Intern — SAMM Metaverse</h3>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300">
+                  Ongoing
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-slate-400">2026 – Present &bull; Data Cleaning, Pipeline Structuring &amp; Product Reporting</p>
+            </div>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+              <span>Cleaned and validated raw operational datasets by removing incomplete, duplicate, and inconsistent records to improve reporting accuracy.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+              <span>Structured multi-source data tables for exploratory analysis, KPI tracking, and executive product decision-making.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Role 2: Alfido Tech + 3 Verified Deliverable Cards -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 sm:p-7">
+          <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="text-lg font-bold text-white">Data Analytics Intern — Alfido Tech</h3>
+                <span class="rounded-full border border-slate-700 bg-slate-800 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-300">
+                  Completed
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-slate-400">Executed three end-to-end analytics deliverables across customer segmentation, web telemetry, and commercial profitability</p>
+            </div>
+          </div>
+
+          <!-- 3 Clickable Verified GitHub Deliverable Cards -->
+          <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <!-- Deliverable 1 -->
+            <a href="https://github.com/Manasvii577/customer-behavior-analysis" target="_blank" rel="noopener" class="group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/80 p-5 hover:border-emerald-500/50 hover:bg-slate-950 transition">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold text-emerald-400">49K+ Customer Records</span>
+                  <svg class="h-4 w-4 text-slate-500 group-hover:text-emerald-400 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </div>
+                <h4 class="mt-2.5 text-base font-bold text-white group-hover:text-emerald-300 transition">Customer Behavior Analysis</h4>
+                <p class="mt-2 text-xs leading-relaxed text-slate-400">
+                  Segmented 49K+ customers into <strong class="text-slate-200">8 RFM cohorts</strong>; identified that Champions (<strong class="text-slate-200">17.5%</strong> of users) generated <strong class="text-emerald-400">~27.8%</strong> of total monetary value.
+                </p>
+              </div>
+              <span class="mt-4 inline-block font-mono text-[11px] text-slate-400 group-hover:text-white">
+                View Verified Repository &rarr;
+              </span>
+            </a>
+
+            <!-- Deliverable 2 -->
+            <a href="https://github.com/Manasvii577/website-traffic-analysis" target="_blank" rel="noopener" class="group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/80 p-5 hover:border-sky-500/50 hover:bg-slate-950 transition">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold text-sky-400">226K+ Web Events</span>
+                  <svg class="h-4 w-4 text-slate-500 group-hover:text-sky-400 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </div>
+                <h4 class="mt-2.5 text-base font-bold text-white group-hover:text-sky-300 transition">Website Traffic Analysis</h4>
+                <p class="mt-2 text-xs leading-relaxed text-slate-400">
+                  Analyzed 226K+ clickstream events across pageviews, click depth, geography, and engagement KPIs while documenting dataset quality limitations.
+                </p>
+              </div>
+              <span class="mt-4 inline-block font-mono text-[11px] text-slate-400 group-hover:text-white">
+                View Verified Repository &rarr;
+              </span>
+            </a>
+
+            <!-- Deliverable 3 -->
+            <a href="https://github.com/Manasvii577/sales-performance-analysis" target="_blank" rel="noopener" class="group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/80 p-5 hover:border-amber-500/50 hover:bg-slate-950 transition">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold text-amber-400">~10K Transactions</span>
+                  <svg class="h-4 w-4 text-slate-500 group-hover:text-amber-400 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </div>
+                <h4 class="mt-2.5 text-base font-bold text-white group-hover:text-amber-300 transition">Sales Performance Analysis</h4>
+                <p class="mt-2 text-xs leading-relaxed text-slate-400">
+                  Evaluated regional and category profit margins; proved that discount bands <strong class="text-amber-300">above 20%</strong> produced negative aggregate profit.
+                </p>
+              </div>
+              <span class="mt-4 inline-block font-mono text-[11px] text-slate-400 group-hover:text-white">
+                View Verified Repository &rarr;
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TECHNICAL STACK & ANALYTICAL CAPABILITIES -->
+  <section id="skills" class="border-b border-slate-800/80 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Core Competencies</span>
+      <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">Technical Stack &amp; Analytical Capabilities</h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Category 1 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Querying &amp; Programming</h3>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">SQL (CTEs &amp; Window Functions)</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">SQLite</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Python</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Pandas</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">NumPy</span>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">Statistical &amp; Product Analytics</h3>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">A/B Testing (Z-Test &amp; CIs)</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">SciPy</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Funnel Conversion</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Cohort Retention (M0–M5)</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">RFM Segmentation</span>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-400">ML &amp; Explainability</h3>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Scikit-learn</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Random Forest</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">SHAP (TreeExplainer)</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Threshold &amp; PR Optimization</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">ROI Sensitivity Modeling</span>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">BI &amp; Visualization</h3>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Power BI</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">DAX &amp; KPI Cards</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Excel (Pivot Tables, XLOOKUP)</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Matplotlib &amp; Seaborn</span>
+          </div>
+        </div>
+
+        <!-- Category 5 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 sm:col-span-2 lg:col-span-2">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">Developer Workflow &amp; Data Hygiene</h3>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Git &amp; GitHub</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Leakage-Free Validation</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Data Cleaning &amp; Schema Auditing</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">Jupyter Notebook</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HACKATHONS, EDUCATION & CERTIFICATIONS -->
+  <section id="credentials" class="border-b border-slate-800/80 bg-slate-900/30 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <!-- Hackathons & Achievements -->
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Competitions</span>
+          <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-white">Hackathons &amp; Achievements</h2>
+
+          <div class="mt-6 space-y-4">
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-white">Smart India Hackathon 2026 (SIH26055)</h3>
+                <span class="rounded-md bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300">Selected</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                Advanced through internal college selection; led data cleaning, dashboard design, and analytical presentation.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-white">UP RISE — Finalist</h3>
+                <span class="rounded-md bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-300">Final Round</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                Reached the final round pitching SAMM Metaverse, a platform connecting early-stage founders with investors.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-white">ISRO Hackathon — Participant</h3>
+                <span class="rounded-md bg-slate-800 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-300">Software Track</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                Contributed to data visualization and interactive dashboard development for the software solution.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Certifications -->
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Academic Background</span>
+          <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-white">Education &amp; Certifications</h2>
+
+          <div class="mt-6 space-y-4">
+            <!-- Degree Card -->
+            <div class="rounded-2xl border border-emerald-500/30 bg-slate-900/90 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-white">Bachelor of Computer Applications (BCA)</h3>
+                <span class="font-mono text-xs font-semibold text-emerald-400">Expected 2027</span>
+              </div>
+              <p class="mt-1 text-sm text-slate-300">Teerthanker Mahaveer University, Moradabad</p>
+              <p class="mt-1 font-mono text-xs text-slate-400">Moradabad, Uttar Pradesh, India</p>
+            </div>
+
+            <!-- Certifications List -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">Verified Certifications</h3>
+              <ul class="mt-3.5 space-y-3 text-xs text-slate-300">
+                <li class="flex items-start justify-between gap-3 border-b border-slate-800/80 pb-2.5">
+                  <span class="font-medium text-white">Essential SQL Skills for Data Beginners</span>
+                  <span class="shrink-0 font-mono text-[11px] text-slate-400">Analytics Vidhya &bull; Aug 2026</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 border-b border-slate-800/80 pb-2.5">
+                  <span class="font-medium text-white">Ultimate Job-Ready AI-Powered Data Analytics Course</span>
+                  <span class="shrink-0 font-mono text-[11px] text-slate-400">2026</span>
+                </li>
+                <li class="flex items-start justify-between gap-3">
+                  <span class="font-medium text-white">Google Cloud Gen AI Academy APAC</span>
+                  <span class="shrink-0 font-mono text-[11px] text-slate-400">Jul 2026</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER / RECRUITER CONTACT BAR -->
+  <footer id="contact" class="py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 p-7 sm:p-10">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="max-w-xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Recruiter Contact</span>
+            <h2 class="mt-1.5 text-2xl font-bold text-white sm:text-3xl">Ready for Data, Product &amp; BI Analyst Roles</h2>
+            <p class="mt-2 text-sm text-slate-300">
+              Available for analytics internships and entry-level full-time opportunities. Reach out directly or copy a concise recruiter summary below.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button onclick="copyRecruiterPitch()" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition cursor-pointer">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span>Copy Recruiter Pitch</span>
+            </button>
+            <a href="mailto:bhatnagarmanasvi@gmail.com" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-5 py-3 text-xs font-semibold text-white hover:border-emerald-500/50 transition">
+              <span>Email Manasvi</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Direct Contact Links Strip -->
+        <div class="mt-8 grid grid-cols-1 gap-3 border-t border-slate-800/90 pt-6 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+          <a href="mailto:bhatnagarmanasvi@gmail.com" class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-3 text-slate-300 hover:border-emerald-500/40 hover:text-white transition">
+            <span class="font-mono text-emerald-400">EMAIL</span>
+            <span class="truncate">bhatnagarmanasvi@gmail.com</span>
+          </a>
+          <a href="tel:+917055771024" class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-3 text-slate-300 hover:border-emerald-500/40 hover:text-white transition">
+            <span class="font-mono text-emerald-400">PHONE</span>
+            <span>+91-7055771024</span>
+          </a>
+          <a href="https://linkedin.com/in/manasvi-bhatnagar-9822263a8" target="_blank" rel="noopener" class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-3 text-slate-300 hover:border-sky-500/40 hover:text-white transition">
+            <span class="font-mono text-sky-400">LINKEDIN</span>
+            <span class="truncate">/in/manasvi-bhatnagar-9822263a8</span>
+          </a>
+          <a href="https://github.com/Manasvii577" target="_blank" rel="noopener" class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-3 text-slate-300 hover:border-slate-500 hover:text-white transition">
+            <span class="font-mono text-slate-300">GITHUB</span>
+            <span>github.com/Manasvii577</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col items-center justify-between gap-2 text-xs text-slate-500 sm:flex-row">
+        <span>&copy; 2026 Manasvi Bhatnagar &bull; Moradabad, India</span>
+        <span class="font-mono">Built for Data, Product &amp; BI Analytics Recruiters</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY DEEP-DIVE MODAL / DRAWER -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl sm:p-8">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modal-badge" class="inline-block rounded-lg bg-emerald-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">
+            Domain
+          </span>
+          <h3 id="modal-title" class="mt-2 text-xl font-bold text-white sm:text-2xl">
+            Project Title
+          </h3>
+        </div>
+        <button onclick="closeCaseStudy()" aria-label="Close modal" class="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-300 hover:bg-slate-700 hover:text-white transition cursor-pointer">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal KPI Grid -->
+      <div id="modal-kpis" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+
+      <!-- Modal Interactive Chart Container -->
+      <div class="mt-6 rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+        <div class="mb-2 flex items-center justify-between">
+          <span id="modal-chart-title" class="font-mono text-xs font-semibold text-slate-300">Chart Breakdown</span>
+          <span id="modal-chart-sub" class="font-mono text-[11px] text-emerald-400">Verified Output</span>
+        </div>
+        <div class="h-56 w-full">
+          <canvas id="modal-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Methodology & Debugging Notes -->
+      <div class="mt-6 space-y-4">
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Methodology &amp; Technical Execution</h4>
+          <ul id="modal-methodology" class="mt-2.5 space-y-2 text-sm text-slate-300"></ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">Debugging &amp; Validation Highlights</h4>
+          <p id="modal-debugging" class="mt-1.5 text-xs leading-relaxed text-slate-300"></p>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+        <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
+        <a id="modal-repo-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition">
+          <span>Open GitHub Repository</span>
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    // Clipboard helper using document.execCommand('copy') for reliable iFrame support
+    function copyText(text, toastMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMsg || 'Copied to clipboard');
+      } catch (err) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyRecruiterPitch() {
+      const pitch = `Manasvi Bhatnagar — Data & Product Analyst (BCA 2027, Moradabad, India)\n` +
+        `• Skills: SQL (CTEs, Window Functions), Python (Pandas, SciPy, Scikit-learn, SHAP), Power BI, Excel, A/B Testing\n` +
+        `• Key Projects:\n` +
+        `  1. RetainIQ (ML Churn & SHAP ROI Engine): 0.8445 ROC-AUC, 79.68% recall, $138.9K–$406.7K 6-mo projected net ROI + Power BI dashboard\n` +
+        `  2. Supply Chain SLA Analyzer: 96,476 Olist orders in SQL, 8.11% late rate (-1.72 star drop), 72.81% carrier transit bottleneck\n` +
+        `  3. FinTech Product Analytics: 50K onboarding funnel, +10.05 pp One-Click KYC A/B lift (Z=20.15, p<0.001), M0–M5 cohorts\n` +
+        `• GitHub: https://github.com/Manasvii577 | LinkedIn: https://linkedin.com/in/manasvi-bhatnagar-9822263a8 | Email: bhatnagarmanasvi@gmail.com`;
+      copyText(pitch, 'Recruiter summary copied to clipboard!');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Domain Filter Tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'border-emerald-500/50', 'bg-emerald-500/15', 'text-emerald-300', 'font-semibold');
+          b.classList.add('border-slate-800', 'bg-slate-900', 'text-slate-300', 'font-medium');
+        });
+        btn.classList.add('active', 'border-emerald-500/50', 'bg-emerald-500/15', 'text-emerald-300', 'font-semibold');
+        btn.classList.remove('border-slate-800', 'bg-slate-900', 'text-slate-300', 'font-medium');
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Case Study Modal Data
+    const caseStudies = {
+      retainiq: {
+        badge: 'ML & Retention Analytics',
+        title: 'RetainIQ — Customer Churn Prediction, SHAP Explainability & ROI Engine',
+        repo: 'https://github.com/Manasvii577/retainiq-customer-churn',
+        stack: ['Python', 'Scikit-Learn', 'SHAP', 'Power BI', 'ROI Modeling'],
+        kpis: [
+          { label: 'Dataset Size', value: '7,043 Accounts' },
+          { label: 'ROC-AUC', value: '0.8445' },
+          { label: 'Recall / Precision', value: '79.68% / 0.5246' },
+          { label: '6-Mo Net ROI', value: '$138.9K–$406.7K' }
+        ],
+        chartTitle: '6-Month Net Retained Revenue Sensitivity & Model Metrics',
+        chartSub: '3,369 Actionable Accounts',
+        chartConfig: {
+          type: 'bar',
+          data: {
+            labels: ['Conservative ROI ($K)', 'Base Case ROI ($K)', 'Optimistic ROI ($K)'],
+            datasets: [{
+              label: 'Projected Net Retained Revenue ($K)',
+              data: [138.9, 272.8, 406.7],
+              backgroundColor: ['#059669', '#10b981', '#34d399'],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { color: '#94a3b8' } },
+              x: { grid: { display: false }, ticks: { color: '#cbd5e1' } }
+            }
+          }
+        },
+        methodology: [
+          'Trained a leakage-free Random Forest classifier across 7,043 telecom subscribers achieving 0.8445 ROC-AUC and 79.68% recall (0.5246 precision at 0.50 threshold).',
+          'Implemented local driver attribution via shap.TreeExplainer, surfacing Month-to-Month contracts, Fiber Optic tenure gaps, and missing Tech Support as top churn drivers.',
+          'Mapped 3,369 actionable customers to cost-tiered retention offers (Priority Call + 1-Yr Discount vs. Email Bundle Nudge) to prevent margin erosion.'
+        ],
+        debugging: 'Audited and removed post-outcome target leakage that initially inflated validation metrics. In Power BI (retainiq_dashboard.pbix), fixed high-cardinality customerID visual errors and probability-sum distortion to build a clean 6-chart executive layout.'
+      },
+      sla: {
+        badge: 'SQL & Supply Chain Operations',
+        title: 'Supply Chain SLA & Delivery Bottleneck Analyzer',
+        repo: 'https://github.com/Manasvii577/supply-chain-sla-analyzer',
+        stack: ['SQL (SQLite)', 'CTEs & Window Functions', 'Python', 'Statistical Diagnostics'],
+        kpis: [
+          { label: 'Delivered Orders', value: '96,476' },
+          { label: 'Late Delivery Rate', value: '8.11%' },
+          { label: 'Review Drop', value: '-1.72 Stars' },
+          { label: 'Peak Breach (Mar 18)', value: '21.36%' }
+        ],
+        chartTitle: 'Customer Satisfaction Penalty & Delay Attribution',
+        chartSub: '4.29★ On-Time vs 2.57★ Late',
+        chartConfig: {
+          type: 'bar',
+          data: {
+            labels: ['On-Time Review Score (★)', 'Late Review Score (★)', 'Carrier Transit Delay Share (%)', 'Peak Breach Mar-2018 (%)'],
+            datasets: [{
+              label: 'Metric Value',
+              data: [4.29, 2.57, 72.81, 21.36],
+              backgroundColor: ['#10b981', '#f59e0b', '#38bdf8', '#f43f5e'],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { color: '#94a3b8' } },
+              x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 11 } } }
+            }
+          }
+        },
+        methodology: [
+          'Wrote multi-table SQLite queries joining orders, items, sellers, products, and category translations using CTEs, CASE expressions, and julianday() date-diff math.',
+          'Used DENSE_RANK() window functions partitioned by seller_state to isolate the top 3 delayed product categories in every region.',
+          'Proved that carrier transit accounts for 72.81% of SLA breaches, with median transit time jumping 3.4x from 6.93 days (on-time) to 23.92 days (late).'
+        ],
+        debugging: 'Handled NULL delivery timestamps and non-delivered order statuses cleanly inside SQL filters so missing dates did not distort transit-duration medians or SLA breach percentages.'
+      },
+      fintech: {
+        badge: 'Product Analytics & Experimentation',
+        title: 'FinTech Onboarding Funnel, A/B Testing & Cohort Retention Analytics',
+        repo: 'https://github.com/Manasvii577/fintech-product-analytics',
+        stack: ['Python', 'SciPy', 'Two-Proportion Z-Test', 'Cohort Retention'],
+        kpis: [
+          { label: 'Onboarding Users', value: '50,000' },
+          { label: 'Overall Conversion', value: '26.33%' },
+          { label: 'KYC Bottleneck Step', value: '58.75%' },
+          { label: 'One-Click KYC Lift', value: '+10.05 pp' }
+        ],
+        chartTitle: 'KYC Step Conversion: Control vs One-Click KYC Treatment',
+        chartSub: 'Z = 20.15, p < 0.001, 95% CI [+9.08, +11.02 pp]',
+        chartConfig: {
+          type: 'bar',
+          data: {
+            labels: ['Baseline KYC Step (%)', 'One-Click KYC Treatment (%)', 'Overall Funnel Conv (%)'],
+            datasets: [{
+              label: 'Conversion Rate (%)',
+              data: [58.75, 68.80, 26.33],
+              backgroundColor: ['#64748b', '#8b5cf6', '#10b981'],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { max: 85, grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { color: '#94a3b8' } },
+              x: { grid: { display: false }, ticks: { color: '#cbd5e1' } }
+            }
+          }
+        },
+        methodology: [
+          'Mapped end-to-end conversion across 50,000 onboarding users (26.33% completion), isolating KYC verification (58.75% step conversion) as the steepest drop-off.',
+          'Evaluated the One-Click KYC experiment using a two-proportion Z-test, confirming a +10.05 percentage point lift (Z = 20.15, p < 0.001, 95% CI: [+9.08 pp, +11.02 pp]).',
+          'Built M0–M5 monthly cohort retention matrices and channel/device segment breakdowns to guide onboarding UX prioritization.'
+        ],
+        debugging: 'Resolved missing step timestamps and signup-month cohort alignment edge cases prior to running hypothesis tests and retention curves.'
+      }
+    };
+
+    let modalChartInstance = null;
+
+    function openCaseStudy(key) {
+      const data = caseStudies[key];
+      if (!data) return;
+
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-chart-title').textContent = data.chartTitle;
+      document.getElementById('modal-chart-sub').textContent = data.chartSub;
+      document.getElementById('modal-debugging').textContent = data.debugging;
+      document.getElementById('modal-repo-link').href = data.repo;
+
+      // Render KPIs
+      const kpiContainer = document.getElementById('modal-kpis');
+      kpiContainer.innerHTML = data.kpis.map(k => `
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+          <span class="block font-mono text-[10px] uppercase text-slate-400">${k.label}</span>
+          <span class="mt-0.5 block font-mono text-sm font-bold text-white">${k.value}</span>
+        </div>
+      `).join('');
+
+      // Render Methodology Bullets
+      const methContainer = document.getElementById('modal-methodology');
+      methContainer.innerHTML = data.methodology.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      // Render Stack Pills
+      const stackContainer = document.getElementById('modal-stack');
+      stackContainer.innerHTML = data.stack.map(s => `
+        <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-[11px] text-slate-300">${s}</span>
+      `).join('');
+
+      // Show Modal
+      const modal = document.getElementById('case-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Render Chart
+      if (modalChartInstance) {
+        modalChartInstance.destroy();
+      }
+      const ctx = document.getElementById('modal-canvas').getContext('2d');
+      modalChartInstance = new Chart(ctx, data.chartConfig);
+    }
+
+    function closeCaseStudy() {
+      const modal = document.getElementById('case-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('case-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'case-modal') closeCaseStudy();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCaseStudy();
+    });
+
+    // Initialize Card Mini-Charts on Window Load
+    window.addEventListener('load', () => {
+      const commonMiniOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(148, 163, 184, 0.08)' },
+            ticks: { color: '#64748b', font: { size: 10, family: 'JetBrains Mono' } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#94a3b8', font: { size: 10, family: 'JetBrains Mono' } }
+          }
+        }
+      };
+
+      // 1. RetainIQ Mini Chart
+      new Chart(document.getElementById('chart-retainiq-mini'), {
+        type: 'bar',
+        data: {
+          labels: ['Conservative', 'Base Case', 'Optimistic'],
+          datasets: [{
+            data: [138.9, 272.8, 406.7],
+            backgroundColor: ['#059669', '#10b981', '#34d399'],
+            borderRadius: 6
+          }]
+        },
+        options: commonMiniOptions
+      });
+
+      // 2. Supply Chain SLA Mini Chart
+      new Chart(document.getElementById('chart-sla-mini'), {
+        type: 'bar',
+        data: {
+          labels: ['On-Time (★)', 'Late (★)'],
+          datasets: [{
+            data: [4.29, 2.57],
+            backgroundColor: ['#38bdf8', '#f59e0b'],
+            borderRadius: 6,
+            barThickness: 36
+          }]
+        },
+        options: {
+          ...commonMiniOptions,
+          scales: {
+            ...commonMiniOptions.scales,
+            y: { ...commonMiniOptions.scales.y, max: 5 }
+          }
+        }
+      });
+
+      // 3. FinTech A/B Mini Chart
+      new Chart(document.getElementById('chart-fintech-mini'), {
+        type: 'bar',
+        data: {
+          labels: ['Control KYC', 'One-Click KYC'],
+          datasets: [{
+            data: [58.75, 68.80],
+            backgroundColor: ['#64748b', '#8b5cf6'],
+            borderRadius: 6,
+            barThickness: 36
+          }]
+        },
+        options: {
+          ...commonMiniOptions,
+          scales: {
+            ...commonMiniOptions.scales,
+            y: { ...commonMiniOptions.scales.y, max: 80 }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
