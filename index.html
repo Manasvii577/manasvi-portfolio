@@ -213,7 +213,7 @@
         <!-- Domain Filter Tabs -->
         <div class="flex flex-wrap gap-2" id="project-filters">
           <button data-filter="all" class="filter-btn active rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition cursor-pointer">
-            All (3)
+            All (4)
           </button>
           <button data-filter="ml" class="filter-btn rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-600 transition cursor-pointer">
             ML &amp; Retention
@@ -224,7 +224,10 @@
           <button data-filter="product" class="filter-btn rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-600 transition cursor-pointer">
             Product &amp; A/B Testing
           </button>
-        </div>
+        <button data-filter="ba" class="filter-btn rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-600 transition cursor-pointer">
+  Business Analytics
+</button>
+          </div>
       </div>
 
       <!-- Flagship Project Cards Grid -->
@@ -289,7 +292,31 @@
             </button>
           </div>
         </article>
-
+<!-- BA CASE STUDY: RetainIQ (3D ROI & Margin Guardrail) -->
+<article data-category="ba" class="project-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/90 p-6 transition hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-950/30">
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Business Analytics • Retention ROI</span>
+      <span class="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">0.8445 AUC</span>
+    </div>
+    <h3 class="mt-3 text-lg font-bold text-white">RetainIQ — 3D Retention &amp; Margin Strategy</h3>
+    <p class="mt-2 text-xs leading-relaxed text-slate-400">
+      Re-engineered reactive blanket discounting into a rule-governed retention model with a formal BRD, As-Is vs. To-Be workflow, SHAP drivers, 6-month margin guardrail, and interactive 3D What-If ROI simulator.
+    </p>
+    <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
+      <li><span class="text-emerald-400">•</span> <strong>Base:</strong> 7,043 accounts (~26.5% churn)</li>
+      <li><span class="text-emerald-400">•</span> <strong>BA Artifacts:</strong> BRD PDF, Process Flow &amp; Pilot Plan</li>
+    </ul>
+  </div>
+  <div class="mt-6 flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 text-xs font-medium">
+    <a href="https://manasvii577.github.io/BA-Portfolio/01_B2C_Retention_ROI_RetainIQ/dashboard_3d.html" target="_blank" rel="noopener" class="rounded-lg bg-emerald-500/15 border border-emerald-500/40 px-3 py-1.5 text-emerald-300 hover:bg-emerald-500/25 transition">
+      3D Dashboard
+    </a>
+    <a href="https://github.com/Manasvii577/BA-Portfolio/tree/main/01_B2C_Retention_ROI_RetainIQ" target="_blank" rel="noopener" class="rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-slate-200 hover:border-slate-500 transition">
+      GitHub Case Study
+    </a>
+  </div>
+</article>
         <!-- PROJECT 2: Supply Chain SLA -->
         <article data-category="sql" class="project-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/90 p-6 transition hover:border-sky-500/40 hover:shadow-xl hover:shadow-sky-950/20">
           <div>
